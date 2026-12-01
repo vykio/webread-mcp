@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/banner.webp" alt="A small robot reading a page that unrolls out of a browser window" width="100%">
+  <img src="https://raw.githubusercontent.com/vykio/webread-mcp/main/docs/banner.webp" alt="A small robot reading a page that unrolls out of a browser window" width="100%">
 </p>
 
-<h1 align="center">webread-mcp</h1>
+<h1 align="center">webread</h1>
 
 <p align="center">
   <strong>Let your AI agent read the web like you do.</strong><br>
@@ -11,9 +11,10 @@
 
 <p align="center">
   <a href="https://github.com/vykio/webread-mcp/actions/workflows/ci.yml"><img src="https://github.com/vykio/webread-mcp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://pypi.org/project/webread/"><img src="https://img.shields.io/pypi/v/webread?color=3776ab" alt="PyPI"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-3776ab" alt="Python 3.10+">
   <img src="https://img.shields.io/badge/MCP-server-7c3aed" alt="MCP server">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e" alt="MIT license"></a>
+  <a href="https://github.com/vykio/webread-mcp/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e" alt="MIT license"></a>
 </p>
 
 ---
@@ -47,12 +48,14 @@ headless Chromium when you install the optional browser extra.
 
 ## Quick start
 
-You need [uv](https://docs.astral.sh/uv/). Nothing else to install: `uvx` fetches and caches the server.
+You need [uv](https://docs.astral.sh/uv/). Nothing else to install: `uvx` fetches and caches the
+server from [PyPI](https://pypi.org/project/webread/). Run without arguments, `webread` is the MCP
+server; give it a URL and it prints the page in your terminal.
 
 ### Claude Code
 
 ```bash
-claude mcp add --scope user webread -- uvx --from git+https://github.com/vykio/webread-mcp webread-mcp
+claude mcp add --scope user webread -- uvx webread
 ```
 
 ### Claude Desktop, Cursor, Windsurf, and other MCP clients
@@ -64,7 +67,7 @@ Add this to your client's MCP config (`claude_desktop_config.json`, `.cursor/mcp
   "mcpServers": {
     "webread": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/vykio/webread-mcp", "webread-mcp"]
+      "args": ["webread"]
     }
   }
 }
@@ -73,7 +76,7 @@ Add this to your client's MCP config (`claude_desktop_config.json`, `.cursor/mcp
 ### From the terminal
 
 ```bash
-uvx --from git+https://github.com/vykio/webread-mcp webread https://en.wikipedia.org/wiki/Robots.txt
+uvx webread https://en.wikipedia.org/wiki/Robots.txt
 ```
 
 ## Rendering JavaScript pages (optional)
@@ -82,15 +85,14 @@ Install the `browser` extra and a Chromium build that matches it:
 
 ```bash
 # Linux: --with-deps also installs Chromium's system libraries (asks for sudo)
-uvx --from "webread-mcp[browser] @ git+https://github.com/vykio/webread-mcp" \
-    playwright install --with-deps chromium
+uvx --from "webread[browser]" playwright install --with-deps chromium
 ```
 
 Then point your MCP client at the extra:
 
 ```bash
 claude mcp add --scope user webread -- \
-  uvx --from "webread-mcp[browser] @ git+https://github.com/vykio/webread-mcp" webread-mcp
+  uvx --from "webread[browser]" webread
 ```
 
 With the extra installed, `render="auto"` (the default) first tries a plain HTTP fetch, which is
@@ -175,7 +177,7 @@ respect its terms of service, its rate limits and any text-and-data-mining opt-o
 
 ## How it compares
 
-|                                  | Built-in agent fetch tools | [`mcp-server-fetch`](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch) | **webread-mcp** |
+|                                  | Built-in agent fetch tools | [`mcp-server-fetch`](https://github.com/modelcontextprotocol/servers/tree/main/src/fetch) | **webread** |
 | -------------------------------- | :------------------------: | :-------------------------: | :-------------: |
 | Returns the page text itself     | often summarized           | ✅                           | ✅               |
 | Browser user agent by default    | ❌                          | ❌ (configurable)            | ✅               |
@@ -201,4 +203,6 @@ terminal entry point.
 
 ## License
 
-[MIT](LICENSE). The banner was generated with FLUX.1 [schnell] (Apache 2.0).
+[MIT](https://github.com/vykio/webread-mcp/blob/main/LICENSE). The banner was generated with FLUX.1 [schnell] (Apache 2.0).
+
+<!-- mcp-name: io.github.vykio/webread -->

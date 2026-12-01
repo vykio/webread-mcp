@@ -190,7 +190,7 @@ async def _browser_get(url: str, timeout: float) -> _Raw:
     except ImportError:
         raise _BrowserUnavailable(
             "JavaScript rendering unavailable: install the 'browser' extra "
-            "(webread-mcp[browser]) and run `playwright install chromium`."
+            "(webread[browser]) and run `playwright install chromium`."
         ) from None
 
     try:

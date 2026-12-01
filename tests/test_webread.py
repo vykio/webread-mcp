@@ -5,9 +5,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import pytest
 
-from webread_mcp import fetch
-from webread_mcp.format import format_page
-from webread_mcp.server import mcp
+from webread import fetch
+from webread.format import format_page
+from webread.server import mcp
 
 ARTICLE = """<!doctype html><html><head><title>Test article</title></head>
 <body><nav>Home | About</nav><main><article><h1>Test article</h1>

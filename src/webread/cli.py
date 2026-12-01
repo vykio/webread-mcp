@@ -1,4 +1,8 @@
-"""`webread <url>`: the same reader from the shell."""
+"""`webread` entry point.
+
+    webread            start the MCP server on stdio (what MCP clients run)
+    webread <url>      print a page as markdown in the terminal
+"""
 
 from __future__ import annotations
 
@@ -12,14 +16,30 @@ from .format import format_page
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        prog="webread", description="Print a web page as clean markdown."
+        prog="webread",
+        description=(
+            "Read a web page as clean markdown. Without a URL, run the MCP "
+            "server on stdio."
+        ),
     )
-    parser.add_argument("url")
+    parser.add_argument("url", nargs="?", help="page to print; omit to start the MCP server")
     parser.add_argument("--render", choices=["auto", "never", "always"], default="auto")
     parser.add_argument("--raw", action="store_true", help="print the raw body")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--max-chars", type=int, default=10**9)
     args = parser.parse_args()
+
+    if args.url is None:
+        from .server import main as serve
+
+        if sys.stdin.isatty():
+            print(
+                "webread: MCP server listening on stdio (Ctrl+C to quit). "
+                "To read a page here: webread <url>",
+                file=sys.stderr,
+            )
+        serve()
+        return
 
     try:
         page = asyncio.run(read(args.url, render=args.render, raw=args.raw))
