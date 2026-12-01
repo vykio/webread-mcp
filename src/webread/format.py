@@ -7,7 +7,10 @@ import re
 from .core import Page
 
 _HEADING = re.compile(r"^(#{1,6})\s+(.+?)\s*#*\s*$")
+# Heading ids some doc tools append: "## Title {#id}" or MDX "## Title {/*id*/}".
+_HEADING_ID = re.compile(r"\s*\{(?:#[^}]*|/\*.*?\*/)\}\s*$")
 MAX_OUTLINE = 40
+MAX_OUTLINE_CHARS = 700
 
 
 def headings(text: str) -> list[tuple[int, str, int]]:
@@ -17,7 +20,8 @@ def headings(text: str) -> list[tuple[int, str, int]]:
         if line.lstrip().startswith(("```", "~~~")):
             fenced = not fenced
         elif not fenced and (m := _HEADING.match(line)):
-            out.append((len(m.group(1)), m.group(2).strip(), offset))
+            title = _HEADING_ID.sub("", m.group(2)).strip()
+            out.append((len(m.group(1)), title, offset))
         offset += len(line)
     return out
 
@@ -37,8 +41,14 @@ def find_section(text: str, query: str) -> str | None:
 
 
 def outline(text: str) -> str:
-    hs = [h for h in headings(text) if h[0] <= 3][:MAX_OUTLINE]
-    return " · ".join(title for _, title, _ in hs)
+    titles = [title for level, title, _ in headings(text) if level <= 3][:MAX_OUTLINE]
+    out = ""
+    for i, title in enumerate(titles):
+        piece = title if i == 0 else f" · {title}"
+        if len(out) + len(piece) > MAX_OUTLINE_CHARS:
+            return out + " · …"
+        out += piece
+    return out
 
 
 def format_page(

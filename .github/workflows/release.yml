@@ -45,8 +45,38 @@ jobs:
           path: dist/
       - uses: pypa/gh-action-pypi-publish@release/v1
 
-  mcp-registry:
+  desktop-extension:
     needs: pypi
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # create the GitHub release and upload assets
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Build the Claude Desktop extension
+        id: pack
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          scripts/build-mcpb.sh "$version" dist
+          echo "sha256=$(sha256sum "dist/webread-$version.mcpb" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "webread ${GITHUB_REF_NAME#v}" --generate-notes --verify-tag
+
+  mcp-registry:
+    needs: desktop-extension
     runs-on: ubuntu-latest
     permissions:
       id-token: write # MCP Registry login via GitHub OIDC
@@ -82,6 +112,18 @@ jobs:
             --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
             "$archive"
           tar xzf "$archive" mcp-publisher
+
+      - name: Add the desktop extension to server.json
+        env:
+          SHA256: ${{ needs.desktop-extension.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          version="${GITHUB_REF_NAME#v}"
+          url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF_NAME}/webread-${version}.mcpb"
+          jq --arg url "$url" --arg sha "$SHA256" --arg v "$version" \
+            '.packages += [{registryType: "mcpb", identifier: $url, version: $v, fileSha256: $sha, transport: {type: "stdio"}}]' \
+            server.json > server.tmp && mv server.tmp server.json
+          cat server.json
 
       - run: ./mcp-publisher login github-oidc
       - run: ./mcp-publisher publish

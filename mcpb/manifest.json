@@ -1,0 +1,42 @@
+{
+  "manifest_version": "0.4",
+  "name": "webread",
+  "display_name": "webread",
+  "version": "0.0.0",
+  "description": "Read web pages like a browser: full markdown text, PDFs, JSON, no summarizer in between.",
+  "long_description": "webread gives Claude one tool, read_url, that returns the actual text of a web page as markdown instead of a summary. It asks sites for markdown when they offer it, extracts the main content from HTML otherwise, reads PDFs and JSON, and has adapters for GitHub files, arXiv papers, crates.io, Apple developer docs and YouTube. Long pages can be read section by section, and their links listed to find the next page. Anti-bot challenges are reported, never bypassed.",
+  "author": {
+    "name": "vykio",
+    "url": "https://github.com/vykio"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vykio/webread-mcp"
+  },
+  "homepage": "https://github.com/vykio/webread-mcp",
+  "documentation": "https://github.com/vykio/webread-mcp#readme",
+  "support": "https://github.com/vykio/webread-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "uv",
+    "entry_point": "src/server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": ["run", "--directory", "${__dirname}", "src/server.py"]
+    }
+  },
+  "tools": [
+    {
+      "name": "read_url",
+      "description": "Read a web page and return its main content as markdown, a section of it, or its links."
+    }
+  ],
+  "keywords": ["web", "fetch", "markdown", "pdf", "reader", "scraping"],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "linux", "win32"],
+    "runtimes": {
+      "python": ">=3.10"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# Template: scripts/build-mcpb.sh replaces @VERSION@ with the release version.
+[project]
+name = "webread-desktop-extension"
+version = "@VERSION@"
+description = "Claude Desktop extension wrapper for the webread MCP server"
+requires-python = ">=3.10"
+dependencies = ["webread==@VERSION@"]
+
+[tool.uv]
+package = false

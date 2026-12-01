@@ -252,6 +252,17 @@ def test_section_and_outline(base):
     assert "Sections (read one with section=...): Install guide · Linux" in truncated
 
 
+def test_heading_ids_stripped_and_outline_capped():
+    text = "## Using Hooks {/*using-hooks*/}\nx\n## Install {#install}\ny\n"
+    text += "".join(f"## Heading number {i}\nz\n" for i in range(100))
+    page = Page("u", "u", 200, "text/markdown", None, text, "http")
+    out = format_page(page, max_chars=10)
+    assert "Sections (read one with section=...): Using Hooks · Install · Heading" in out
+    sections = next(line for line in out.split("\n") if line.startswith("Sections"))
+    assert sections.endswith(" · …")
+    assert "Hooks are" not in format_page(page, section="using hooks")
+
+
 def test_headings_inside_code_fences_ignored():
     text = "# Real\n\n```sh\n# not a heading\n```\n\n## Also real\nx"
     page = Page("u", "u", 200, "text/markdown", None, text, "http")

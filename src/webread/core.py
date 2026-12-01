@@ -191,6 +191,7 @@ def to_page(url: str, raw: Raw, *, keep_raw: bool = False) -> Page:
         text = _strip_front_matter(decode(raw))
         title = _first_heading(text) or _front_matter_title(decode(raw))
         links = markdown_links(text, raw.final_url)
+        ctype = "text/markdown"
     elif ctype.startswith("text/") or ctype.endswith(("json", "xml", "javascript")):
         text = decode(raw)
     else:
