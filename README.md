@@ -14,11 +14,8 @@
   <a href="https://pypi.org/project/webread/"><img src="https://img.shields.io/pypi/v/webread?color=3776ab" alt="PyPI"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-3776ab" alt="Python 3.10+">
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.vykio/webread"><img src="https://img.shields.io/badge/MCP_Registry-io.github.vykio%2Fwebread-7c3aed" alt="MCP Registry"></a>
+  <a href="https://glama.ai/mcp/servers/vykio/webread-mcp"><img src="https://glama.ai/mcp/servers/vykio/webread-mcp/badges/score.svg" alt="webread MCP server on Glama"></a>
   <a href="https://github.com/vykio/webread-mcp/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e" alt="MIT license"></a>
-</p>
-
-<p align="center">
-  <a href="https://glama.ai/mcp/servers/vykio/webread-mcp"><img src="https://glama.ai/mcp/servers/vykio/webread-mcp/badges/card.svg" alt="webread MCP server on Glama" width="380"></a>
 </p>
 
 ---
