@@ -1,0 +1,236 @@
+{
+ "tool": "webread",
+ "results": [
+  {
+   "id": "python-docs",
+   "ok": true,
+   "chars": 60161,
+   "seconds": 0.58,
+   "info": "200 via http"
+  },
+  {
+   "id": "mdn",
+   "ok": true,
+   "chars": 1314,
+   "seconds": 0.46,
+   "info": "200 via http"
+  },
+  {
+   "id": "react",
+   "ok": true,
+   "chars": 15871,
+   "seconds": 0.45,
+   "info": "200 via http"
+  },
+  {
+   "id": "fastapi",
+   "ok": true,
+   "chars": 13628,
+   "seconds": 0.56,
+   "info": "200 via http"
+  },
+  {
+   "id": "kubernetes",
+   "ok": true,
+   "chars": 25813,
+   "seconds": 0.46,
+   "info": "200 via http"
+  },
+  {
+   "id": "stripe",
+   "ok": true,
+   "chars": 1723,
+   "seconds": 0.55,
+   "info": "200 via http"
+  },
+  {
+   "id": "claude-docs",
+   "ok": true,
+   "chars": 154028,
+   "seconds": 0.5,
+   "info": "200 via http"
+  },
+  {
+   "id": "rust-book",
+   "ok": true,
+   "chars": 23658,
+   "seconds": 0.11,
+   "info": "200 via http"
+  },
+  {
+   "id": "aws-s3",
+   "ok": true,
+   "chars": 40998,
+   "seconds": 0.08,
+   "info": "200 via http"
+  },
+  {
+   "id": "docs-rs",
+   "ok": true,
+   "chars": 5987,
+   "seconds": 0.13,
+   "info": "200 via http"
+  },
+  {
+   "id": "apple-docs",
+   "ok": true,
+   "chars": 11668,
+   "seconds": 0.16,
+   "info": "200 via Apple documentation data"
+  },
+  {
+   "id": "crates-io",
+   "ok": true,
+   "chars": 2307,
+   "seconds": 0.88,
+   "info": "200 via crates.io API"
+  },
+  {
+   "id": "wikipedia",
+   "ok": true,
+   "chars": 53984,
+   "seconds": 0.26,
+   "info": "200 via http"
+  },
+  {
+   "id": "wikipedia-fr",
+   "ok": true,
+   "chars": 171429,
+   "seconds": 0.68,
+   "info": "200 via http"
+  },
+  {
+   "id": "paul-graham",
+   "ok": true,
+   "chars": 68336,
+   "seconds": 1.41,
+   "info": "200 via http"
+  },
+  {
+   "id": "cloudflare-blog",
+   "ok": true,
+   "chars": 24416,
+   "seconds": 0.54,
+   "info": "200 via http"
+  },
+  {
+   "id": "medium",
+   "ok": true,
+   "chars": 14319,
+   "seconds": 3.56,
+   "info": "200 via browser"
+  },
+  {
+   "id": "hacker-news",
+   "ok": true,
+   "chars": 27070,
+   "seconds": 0.75,
+   "info": "200 via http"
+  },
+  {
+   "id": "stack-overflow",
+   "ok": false,
+   "chars": 58,
+   "seconds": 1.9,
+   "info": "403 via http | The site served an anti-bot challenge instead of the page. webread does not bypass these; open the page in a real browser (e.g. Claude in Chrome) to read it."
+  },
+  {
+   "id": "reddit",
+   "ok": true,
+   "chars": 23118,
+   "seconds": 4.22,
+   "info": "200 via browser"
+  },
+  {
+   "id": "github-blob",
+   "ok": true,
+   "chars": 2902,
+   "seconds": 0.06,
+   "info": "200 via http, github raw file"
+  },
+  {
+   "id": "github-repo",
+   "ok": true,
+   "chars": 8648,
+   "seconds": 1.1,
+   "info": "200 via http"
+  },
+  {
+   "id": "npm",
+   "ok": true,
+   "chars": 1049,
+   "seconds": 3.04,
+   "info": "200 via browser"
+  },
+  {
+   "id": "pypi",
+   "ok": true,
+   "chars": 8473,
+   "seconds": 0.22,
+   "info": "200 via http"
+  },
+  {
+   "id": "arxiv-abs",
+   "ok": true,
+   "chars": 39860,
+   "seconds": 1.03,
+   "info": "200 via http, arxiv full-text PDF"
+  },
+  {
+   "id": "bitcoin-pdf",
+   "ok": true,
+   "chars": 21896,
+   "seconds": 0.82,
+   "info": "200 via http"
+  },
+  {
+   "id": "github-api",
+   "ok": true,
+   "chars": 5997,
+   "seconds": 0.1,
+   "info": "200 via http"
+  },
+  {
+   "id": "youtube",
+   "ok": true,
+   "chars": 2618,
+   "seconds": 1.0,
+   "info": "200 via YouTube page data | Title, channel and description only; the transcript is not included."
+  },
+  {
+   "id": "g2",
+   "ok": false,
+   "chars": 50,
+   "seconds": 1.54,
+   "info": "403 via http | The site served an anti-bot challenge instead of the page. webread does not bypass these; open the page in a real browser (e.g. Claude in Chrome) to read it."
+  },
+  {
+   "id": "reuters",
+   "ok": false,
+   "chars": 55,
+   "seconds": 1.61,
+   "info": "401 via http | The server answered HTTP 401; the text below is its error page."
+  },
+  {
+   "id": "nytimes",
+   "ok": false,
+   "chars": 55,
+   "seconds": 1.58,
+   "info": "403 via http | The server answered HTTP 403; the text below is its error page."
+  },
+  {
+   "id": "vercel-docs",
+   "ok": true,
+   "chars": 11397,
+   "seconds": 0.16,
+   "info": "200 via http"
+  },
+  {
+   "id": "nextjs-docs",
+   "ok": true,
+   "chars": 13800,
+   "seconds": 0.08,
+   "info": "200 via http"
+  }
+ ]
+}

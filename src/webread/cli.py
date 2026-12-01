@@ -24,6 +24,8 @@ def main() -> None:
     parser.add_argument("url", nargs="?", help="page to print; omit to start the MCP server")
     parser.add_argument("--render", choices=["auto", "never", "always"], default="auto")
     parser.add_argument("--raw", action="store_true", help="print the raw body")
+    parser.add_argument("--section", help="print only the section under this heading")
+    parser.add_argument("--links", action="store_true", help="list the page's links")
     parser.add_argument("--start", type=int, default=0)
     parser.add_argument("--max-chars", type=int, default=10**9)
     args = parser.parse_args()
@@ -45,7 +47,15 @@ def main() -> None:
     except FetchError as exc:
         print(f"webread: {exc}", file=sys.stderr)
         sys.exit(1)
-    print(format_page(page, start=args.start, max_chars=args.max_chars))
+    print(
+        format_page(
+            page,
+            start=args.start,
+            max_chars=args.max_chars,
+            section=args.section,
+            links=args.links,
+        )
+    )
 
 
 if __name__ == "__main__":

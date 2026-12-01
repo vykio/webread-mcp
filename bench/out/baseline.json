@@ -1,0 +1,236 @@
+{
+ "tool": "baseline",
+ "results": [
+  {
+   "id": "python-docs",
+   "ok": true,
+   "chars": 61800,
+   "seconds": 5.01,
+   "info": "ok"
+  },
+  {
+   "id": "mdn",
+   "ok": true,
+   "chars": 1435,
+   "seconds": 3.83,
+   "info": "ok"
+  },
+  {
+   "id": "react",
+   "ok": true,
+   "chars": 15888,
+   "seconds": 0.43,
+   "info": "Content type text/plain; charset=utf-8 cannot be simplified to markdown, but here is the raw content:"
+  },
+  {
+   "id": "fastapi",
+   "ok": true,
+   "chars": 14743,
+   "seconds": 3.76,
+   "info": "ok"
+  },
+  {
+   "id": "kubernetes",
+   "ok": true,
+   "chars": 29003,
+   "seconds": 3.96,
+   "info": "ok"
+  },
+  {
+   "id": "stripe",
+   "ok": true,
+   "chars": 1716,
+   "seconds": 1.08,
+   "info": "ok"
+  },
+  {
+   "id": "claude-docs",
+   "ok": true,
+   "chars": 155365,
+   "seconds": 1.57,
+   "info": "ok"
+  },
+  {
+   "id": "rust-book",
+   "ok": true,
+   "chars": 27767,
+   "seconds": 0.85,
+   "info": "ok"
+  },
+  {
+   "id": "aws-s3",
+   "ok": true,
+   "chars": 40982,
+   "seconds": 0.51,
+   "info": "ok"
+  },
+  {
+   "id": "docs-rs",
+   "ok": true,
+   "chars": 5715,
+   "seconds": 0.87,
+   "info": "ok"
+  },
+  {
+   "id": "apple-docs",
+   "ok": false,
+   "chars": 53,
+   "seconds": 1.6,
+   "info": "ok"
+  },
+  {
+   "id": "crates-io",
+   "ok": false,
+   "chars": 53,
+   "seconds": 0.8,
+   "info": "ok"
+  },
+  {
+   "id": "wikipedia",
+   "ok": true,
+   "chars": 45821,
+   "seconds": 1.51,
+   "info": "ok"
+  },
+  {
+   "id": "wikipedia-fr",
+   "ok": true,
+   "chars": 167637,
+   "seconds": 3.2,
+   "info": "ok"
+  },
+  {
+   "id": "paul-graham",
+   "ok": true,
+   "chars": 67276,
+   "seconds": 2.25,
+   "info": "ok"
+  },
+  {
+   "id": "cloudflare-blog",
+   "ok": true,
+   "chars": 25188,
+   "seconds": 0.49,
+   "info": "ok"
+  },
+  {
+   "id": "medium",
+   "ok": true,
+   "chars": 14557,
+   "seconds": 2.81,
+   "info": "ok"
+  },
+  {
+   "id": "hacker-news",
+   "ok": true,
+   "chars": 25662,
+   "seconds": 2.61,
+   "info": "ok"
+  },
+  {
+   "id": "stack-overflow",
+   "ok": false,
+   "chars": 0,
+   "seconds": 0.63,
+   "info": "error: Failed to fetch https://stackoverflow.com/questions/231767/what-does-the-yield-keyword-do-in-python - status code 403"
+  },
+  {
+   "id": "reddit",
+   "ok": false,
+   "chars": 0,
+   "seconds": 0.1,
+   "info": "error: The sites robots.txt (https://www.reddit.com/robots.txt), specifies that autonomous fetching of this page is not allowed, <useragent>ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcont"
+  },
+  {
+   "id": "github-blob",
+   "ok": true,
+   "chars": 3678,
+   "seconds": 1.57,
+   "info": "ok"
+  },
+  {
+   "id": "github-repo",
+   "ok": true,
+   "chars": 9782,
+   "seconds": 1.9,
+   "info": "ok"
+  },
+  {
+   "id": "npm",
+   "ok": true,
+   "chars": 1354,
+   "seconds": 2.18,
+   "info": "ok"
+  },
+  {
+   "id": "pypi",
+   "ok": true,
+   "chars": 12581,
+   "seconds": 1.48,
+   "info": "ok"
+  },
+  {
+   "id": "arxiv-abs",
+   "ok": false,
+   "chars": 2230,
+   "seconds": 1.39,
+   "info": "ok"
+  },
+  {
+   "id": "bitcoin-pdf",
+   "ok": false,
+   "chars": 174929,
+   "seconds": 0.63,
+   "info": "Content type application/pdf cannot be simplified to markdown, but here is the raw content:"
+  },
+  {
+   "id": "github-api",
+   "ok": true,
+   "chars": 5996,
+   "seconds": 0.59,
+   "info": "Content type application/json; charset=utf-8 cannot be simplified to markdown, but here is the raw content:"
+  },
+  {
+   "id": "youtube",
+   "ok": true,
+   "chars": 928,
+   "seconds": 2.58,
+   "info": "ok"
+  },
+  {
+   "id": "g2",
+   "ok": false,
+   "chars": 0,
+   "seconds": 0.45,
+   "info": "error: Failed to fetch https://www.g2.com/products/slack/reviews - status code 403"
+  },
+  {
+   "id": "reuters",
+   "ok": false,
+   "chars": 0,
+   "seconds": 0.16,
+   "info": "error: The sites robots.txt (https://www.reuters.com/robots.txt), specifies that autonomous fetching of this page is not allowed, <useragent>ModelContextProtocol/1.0 (Autonomous; +https://github.com/modelcon"
+  },
+  {
+   "id": "nytimes",
+   "ok": false,
+   "chars": 0,
+   "seconds": 0.24,
+   "info": "error: Failed to fetch https://www.nytimes.com/section/technology - status code 403"
+  },
+  {
+   "id": "vercel-docs",
+   "ok": true,
+   "chars": 11927,
+   "seconds": 0.51,
+   "info": "ok"
+  },
+  {
+   "id": "nextjs-docs",
+   "ok": true,
+   "chars": 14144,
+   "seconds": 0.23,
+   "info": "ok"
+  }
+ ]
+}

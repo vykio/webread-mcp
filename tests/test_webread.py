@@ -6,6 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import pytest
 
 from webread import fetch
+from webread.core import FetchError, Page, Raw, normalize
 from webread.format import format_page
 from webread.server import mcp
 
@@ -23,13 +24,45 @@ ARTICLE = (
 )
 
 
+DOC_MD = """---
+title: Install guide
+---
+
+# Install guide
+
+Intro text with a [link](/next).
+
+## Linux
+
+Use the package manager.
+
+### Debian
+
+apt install thing
+
+## macOS
+
+Use brew.
+"""
+
+
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
     def do_GET(self):
         seen_headers.append(dict(self.headers))
+        ua = self.headers.get("User-Agent", "")
+        wants_md = "text/markdown" in self.headers.get("Accept", "")
         routes = {
+            # Turns away anything that doesn't look like a browser.
+            "/bot-filter": (200, "text/html", ARTICLE.encode(), {})
+            if "Chrome/" in ua
+            else (403, "text/html", b"<html><body>Forbidden</body></html>", {}),
+            # Serves markdown to clients that ask for it.
+            "/doc": (200, "text/markdown; charset=utf-8", DOC_MD.encode(), {})
+            if wants_md
+            else (200, "text/html", ARTICLE.encode(), {}),
             "/article": (200, "text/html; charset=utf-8", ARTICLE.encode(), {}),
             "/data.json": (200, "application/json", json.dumps({"ok": True}).encode(), {}),
             "/robots.txt": (200, "text/plain", b"User-agent: *\nDisallow: /\n", {}),
@@ -92,11 +125,39 @@ def test_extracts_article_as_markdown(base):
     assert "Footer junk" not in page.text
 
 
-def test_sends_browser_headers_and_ignores_robots(base):
+def test_introduces_itself_honestly_and_ignores_robots(base):
     run(fetch.read(f"{base}/article", render="never"))
-    paths_ua = [h.get("User-Agent", "") for h in seen_headers]
     assert len(seen_headers) == 1, "robots.txt must not be requested"
-    assert "Chrome/" in paths_ua[0]
+    assert seen_headers[0]["User-Agent"].startswith("webread/")
+    assert "text/markdown" in seen_headers[0]["Accept"]
+
+
+def test_falls_back_to_browser_headers_when_refused(base):
+    page = run(fetch.read(f"{base}/bot-filter", render="never"))
+    assert page.status == 200
+    assert page.via == "http, browser headers"
+    assert "Paragraph 19" in page.text
+    assert [h["User-Agent"][:8] for h in seen_headers] == ["webread/", "Mozilla/"]
+
+
+def test_markdown_served_when_offered(base):
+    page = run(fetch.read(f"{base}/doc", render="never"))
+    assert page.content_type == "text/markdown"
+    assert page.title == "Install guide"
+    assert page.text.startswith("# Install guide")  # front matter stripped
+    assert ("link", f"{base}/next") in page.links
+
+
+def test_links_collected_from_html(base):
+    page = run(fetch.read(f"{base}/article", render="never"))
+    assert ("more", "https://example.org/more") in page.links
+
+
+def test_cloud_metadata_refused():
+    for url in ("http://169.254.169.254/latest/meta-data/", "http://metadata.google.internal/"):
+        with pytest.raises(FetchError, match="metadata"):
+            normalize(url)
+    assert normalize("localhost:8000/x") == "https://localhost:8000/x"
 
 
 def test_follows_redirects(base):
@@ -127,7 +188,7 @@ def test_http_error_is_flagged(base):
 
 
 def test_unsupported_type(base):
-    with pytest.raises(fetch.FetchError, match="Unsupported content type"):
+    with pytest.raises(FetchError, match="Unsupported content type"):
         run(fetch.read(f"{base}/binary", render="never"))
 
 
@@ -153,7 +214,7 @@ def test_short_page_without_browser_has_no_note(base, monkeypatch):
 
 def test_auto_prefers_rendered_page_when_richer(base, monkeypatch):
     async def rendered(url, timeout):
-        return fetch._Raw(200, url, "text/html", ARTICLE.encode(), {})
+        return Raw(200, url, "text/html", ARTICLE.encode(), {}, profile="browser")
 
     monkeypatch.setattr(fetch, "_browser_get", rendered)
     page = run(fetch.read(f"{base}/shell"))
@@ -168,11 +229,41 @@ def test_cache_avoids_refetch(base):
 
 
 def test_pagination():
-    page = fetch.Page("u", "u", 200, "text/html", "T", "abcdefghij", "http")
+    page = Page("u", "u", 200, "text/html", "T", "abcdefghij", "http")
     out = format_page(page, start=0, max_chars=4)
     assert out.endswith("\n\nabcd")
     assert "chars 0-4 of 10; call again with start=4" in out
     assert "past the end" in format_page(page, start=50)
+
+
+def test_section_and_outline(base):
+    page = run(fetch.read(f"{base}/doc", render="never"))
+    linux = format_page(page, section="linux")
+    assert "Section: linux" in linux
+    assert (
+        "## Linux" in linux and "### Debian" in linux and "macOS" not in linux.split("\n\n", 1)[1]
+    )
+    debian = format_page(page, section="### debian")
+    assert debian.endswith("### Debian\n\napt install thing")
+    missing = format_page(page, section="windows")
+    assert "nothing matches 'windows'" in missing
+    assert "Install guide · Linux · Debian · macOS" in missing
+    truncated = format_page(page, max_chars=20)
+    assert "Sections (read one with section=...): Install guide · Linux" in truncated
+
+
+def test_headings_inside_code_fences_ignored():
+    text = "# Real\n\n```sh\n# not a heading\n```\n\n## Also real\nx"
+    page = Page("u", "u", 200, "text/markdown", None, text, "http")
+    out = format_page(page, section="not a heading")
+    assert "nothing matches" in out
+
+
+def test_links_listing(base):
+    page = run(fetch.read(f"{base}/article", render="never"))
+    out = format_page(page, links=True)
+    assert "Links: 1 on this page" in out
+    assert out.endswith("- [more](https://example.org/more)")
 
 
 def test_mcp_tool_registered_and_callable(base):
@@ -184,3 +275,5 @@ def test_mcp_tool_registered_and_callable(base):
     text = "".join(getattr(c, "text", "") for c in result.content)
     assert "Title: Test article" in text
     assert "Paragraph 3" in text
+    result = run(mcp.call_tool("read_url", {"url": f"{base}/doc", "section": "macOS"}))
+    assert "Use brew." in result.content[0].text
