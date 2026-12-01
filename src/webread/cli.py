@@ -1,7 +1,7 @@
 """`webread` entry point.
 
-    webread            start the MCP server on stdio (what MCP clients run)
-    webread <url>      print a page as markdown in the terminal
+webread            start the MCP server on stdio (what MCP clients run)
+webread <url>      print a page as markdown in the terminal
 """
 
 from __future__ import annotations
@@ -18,8 +18,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         prog="webread",
         description=(
-            "Read a web page as clean markdown. Without a URL, run the MCP "
-            "server on stdio."
+            "Read a web page as clean markdown. Without a URL, run the MCP server on stdio."
         ),
     )
     parser.add_argument("url", nargs="?", help="page to print; omit to start the MCP server")

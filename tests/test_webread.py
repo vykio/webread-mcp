@@ -9,14 +9,18 @@ from webread import fetch
 from webread.format import format_page
 from webread.server import mcp
 
-ARTICLE = """<!doctype html><html><head><title>Test article</title></head>
+ARTICLE = (
+    """<!doctype html><html><head><title>Test article</title></head>
 <body><nav>Home | About</nav><main><article><h1>Test article</h1>
-""" + "".join(
-    f"<p>Paragraph {i}: the quick brown fox jumps over the lazy dog, "
-    f"again and again, to make this page long enough to extract.</p>"
-    for i in range(20)
-) + """<p>See <a href="https://example.org/more">more</a>.</p></article></main>
+"""
+    + "".join(
+        f"<p>Paragraph {i}: the quick brown fox jumps over the lazy dog, "
+        f"again and again, to make this page long enough to extract.</p>"
+        for i in range(20)
+    )
+    + """<p>See <a href="https://example.org/more">more</a>.</p></article></main>
 <footer>Footer junk</footer></body></html>"""
+)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -39,7 +43,8 @@ class Handler(BaseHTTPRequestHandler):
             "/short": (
                 200,
                 "text/html",
-                b"<html><body><h1>Short page</h1><p>Short but complete, nothing more to load.</p></body></html>",
+                b"<html><body><h1>Short page</h1>"
+                b"<p>Short but complete, nothing more to load.</p></body></html>",
                 {},
             ),
             "/redirect": (302, "text/plain", b"", {"Location": "/article"}),

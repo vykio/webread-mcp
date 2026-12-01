@@ -8,6 +8,7 @@ IP rotation). When a site serves a challenge page, the tool says so.
 
 from __future__ import annotations
 
+import contextlib
 import io
 import logging
 import time
@@ -33,8 +34,7 @@ USER_AGENT = (
 BROWSER_HEADERS = {
     "User-Agent": USER_AGENT,
     "Accept": (
-        "text/html,application/xhtml+xml,application/xml;q=0.9,"
-        "image/avif,image/webp,*/*;q=0.8"
+        "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8"
     ),
     "Accept-Language": "en-US,en;q=0.9,fr;q=0.8",
     "Upgrade-Insecure-Requests": "1",
@@ -96,9 +96,7 @@ async def read(
     return page
 
 
-async def _read_uncached(
-    url: str, *, render: RenderMode, raw: bool, timeout: float
-) -> Page:
+async def _read_uncached(url: str, *, render: RenderMode, raw: bool, timeout: float) -> Page:
     http_page: Page | None = None
     http_error: FetchError | None = None
 
@@ -147,32 +145,32 @@ def _looks_js_only(page: Page) -> bool:
 
 
 def _worth_rendering(page: Page) -> bool:
-    return page.status >= 400 or (
-        "html" in page.content_type and len(page.text) < THIN_TEXT
-    )
+    return page.status >= 400 or ("html" in page.content_type and len(page.text) < THIN_TEXT)
 
 
 async def _http_get(url: str, timeout: float) -> _Raw:
     try:
-        async with httpx.AsyncClient(
-            headers=BROWSER_HEADERS, follow_redirects=True, timeout=timeout
-        ) as client:
-            async with client.stream("GET", url) as resp:
-                chunks, size = [], 0
-                async for chunk in resp.aiter_bytes():
-                    size += len(chunk)
-                    if size > MAX_BYTES:
-                        raise FetchError(
-                            f"Response larger than {MAX_BYTES // (1024 * 1024)} MB, aborted."
-                        )
-                    chunks.append(chunk)
-                return _Raw(
-                    status=resp.status_code,
-                    final_url=str(resp.url),
-                    content_type=resp.headers.get("content-type", ""),
-                    body=b"".join(chunks),
-                    headers={k.lower(): v for k, v in resp.headers.items()},
-                )
+        async with (
+            httpx.AsyncClient(
+                headers=BROWSER_HEADERS, follow_redirects=True, timeout=timeout, http2=True
+            ) as client,
+            client.stream("GET", url) as resp,
+        ):
+            chunks, size = [], 0
+            async for chunk in resp.aiter_bytes():
+                size += len(chunk)
+                if size > MAX_BYTES:
+                    raise FetchError(
+                        f"Response larger than {MAX_BYTES // (1024 * 1024)} MB, aborted."
+                    )
+                chunks.append(chunk)
+            return _Raw(
+                status=resp.status_code,
+                final_url=str(resp.url),
+                content_type=resp.headers.get("content-type", ""),
+                body=b"".join(chunks),
+                headers={k.lower(): v for k, v in resp.headers.items()},
+            )
     except httpx.TimeoutException:
         raise FetchError(f"Timed out after {timeout:.0f}s fetching {url}") from None
     except httpx.HTTPError as exc:
@@ -197,17 +195,12 @@ async def _browser_get(url: str, timeout: float) -> _Raw:
         async with async_playwright() as p:
             browser = await p.chromium.launch()
             try:
-                context = await browser.new_context(
-                    user_agent=USER_AGENT, locale="en-US"
-                )
+                context = await browser.new_context(user_agent=USER_AGENT, locale="en-US")
                 page = await context.new_page()
-                resp = await page.goto(
-                    url, wait_until="load", timeout=timeout * 1000
-                )
-                try:
+                resp = await page.goto(url, wait_until="load", timeout=timeout * 1000)
+                # Long-polling pages never go idle; use what we have.
+                with contextlib.suppress(PlaywrightError):
                     await page.wait_for_load_state("networkidle", timeout=5000)
-                except PlaywrightError:
-                    pass  # long-polling pages never go idle; use what we have
                 html = await page.content()
                 headers = await resp.all_headers() if resp else {}
                 return _Raw(
