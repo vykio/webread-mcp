@@ -17,6 +17,10 @@
   <a href="https://github.com/vykio/webread-mcp/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e" alt="MIT license"></a>
 </p>
 
+<p align="center">
+  <a href="https://glama.ai/mcp/servers/vykio/webread-mcp"><img src="https://glama.ai/mcp/servers/vykio/webread-mcp/badges/card.svg" alt="webread MCP server on Glama" width="380"></a>
+</p>
+
 ---
 
 ## Why
