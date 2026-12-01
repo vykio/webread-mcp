@@ -13,7 +13,7 @@
   <a href="https://github.com/vykio/webread-mcp/actions/workflows/ci.yml"><img src="https://github.com/vykio/webread-mcp/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="https://pypi.org/project/webread/"><img src="https://img.shields.io/pypi/v/webread?color=3776ab" alt="PyPI"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-3776ab" alt="Python 3.10+">
-  <img src="https://img.shields.io/badge/MCP-server-7c3aed" alt="MCP server">
+  <a href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.vykio/webread"><img src="https://img.shields.io/badge/MCP_Registry-io.github.vykio%2Fwebread-7c3aed" alt="MCP Registry"></a>
   <a href="https://github.com/vykio/webread-mcp/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-22c55e" alt="MIT license"></a>
 </p>
 
@@ -51,6 +51,9 @@ headless Chromium when you install the optional browser extra.
 You need [uv](https://docs.astral.sh/uv/). Nothing else to install: `uvx` fetches and caches the
 server from [PyPI](https://pypi.org/project/webread/). Run without arguments, `webread` is the MCP
 server; give it a URL and it prints the page in your terminal.
+
+`webread` is also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.vykio/webread)
+as `io.github.vykio/webread`, so clients and directories that read the registry can install it by name.
 
 ### Claude Code
 
@@ -198,8 +201,17 @@ uv run pytest            # tests run against a local HTTP server, no network nee
 uv run webread https://example.com
 ```
 
-The code is small: `fetch.py` does the work, `server.py` exposes it over MCP, `cli.py` is the
-terminal entry point.
+The code is small: `fetch.py` does the work, `format.py` lays out the result, `server.py` exposes
+it over MCP and `cli.py` is the terminal entry point.
+
+### Releasing
+
+1. Bump the version in `pyproject.toml` and in both `version` fields of `server.json`.
+2. Commit, then push a tag: `git tag -a v0.2.0 -m "webread 0.2.0" && git push origin v0.2.0`.
+
+The [release workflow](https://github.com/vykio/webread-mcp/blob/main/.github/workflows/release.yml) checks that the three versions match the tag,
+runs the tests, publishes to PyPI through trusted publishing (no stored token), then updates the
+MCP Registry entry.
 
 ## License
 
