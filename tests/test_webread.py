@@ -36,6 +36,12 @@ class Handler(BaseHTTPRequestHandler):
                 {"cf-mitigated": "challenge"},
             ),
             "/shell": (200, "text/html", b"<html><body><div id=root></div></body></html>", {}),
+            "/short": (
+                200,
+                "text/html",
+                b"<html><body><h1>Short page</h1><p>Short but complete, nothing more to load.</p></body></html>",
+                {},
+            ),
             "/redirect": (302, "text/plain", b"", {"Location": "/article"}),
             "/binary": (200, "image/png", b"\x89PNG....", {}),
         }
@@ -128,6 +134,16 @@ def test_auto_falls_back_gracefully_without_browser(base, monkeypatch):
     page = run(fetch.read(f"{base}/shell"))
     assert page.via == "http"
     assert "JavaScript rendering unavailable" in page.note
+
+
+def test_short_page_without_browser_has_no_note(base, monkeypatch):
+    async def unavailable(url, timeout):
+        raise fetch._BrowserUnavailable("JavaScript rendering unavailable: test")
+
+    monkeypatch.setattr(fetch, "_browser_get", unavailable)
+    page = run(fetch.read(f"{base}/short"))
+    assert "Short but complete" in page.text
+    assert page.note is None
 
 
 def test_auto_prefers_rendered_page_when_richer(base, monkeypatch):

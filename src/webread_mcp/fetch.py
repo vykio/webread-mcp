@@ -118,6 +118,8 @@ async def _read_uncached(
         if render == "always":
             raise FetchError(str(exc)) from None
         if http_page:
+            if not _looks_js_only(http_page):
+                return http_page  # just a short page; no need to nag
             return replace(http_page, note=_join(http_page.note, str(exc)))
         raise FetchError(_join(str(http_error), str(exc))) from None
     except FetchError:
@@ -138,6 +140,10 @@ def _normalize(url: str) -> str:
     if not url.startswith(("http://", "https://")):
         raise FetchError(f"Only http(s) URLs are supported: {url}")
     return url
+
+
+def _looks_js_only(page: Page) -> bool:
+    return len(page.text) < 40 or "javascript" in page.text.lower()
 
 
 def _worth_rendering(page: Page) -> bool:
