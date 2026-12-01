@@ -126,6 +126,19 @@ React concepts that you will use on a daily basis.
 The tool is annotated read-only, and its description tells the model to treat page text as data,
 not instructions.
 
+### Making it the default
+
+The server ships MCP instructions telling the model to prefer `read_url` over built-in fetch tools,
+and most clients inject those into the system prompt. Models still have habits, so for a firmer
+default add a line to your agent instructions (`~/.claude/CLAUDE.md`, `AGENTS.md`, Cursor rules...):
+
+```markdown
+To read a web page, use the webread MCP tool (read_url) instead of WebFetch.
+```
+
+In Claude Code you can go further and turn the built-in tool off by adding `"WebFetch"` to
+`permissions.deny` in `~/.claude/settings.json`.
+
 ## How it works
 
 ```mermaid

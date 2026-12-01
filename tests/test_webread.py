@@ -173,6 +173,8 @@ def test_pagination():
 def test_mcp_tool_registered_and_callable(base):
     tools = run(mcp.list_tools())
     assert [t.name for t in tools] == ["read_url"]
+    assert "WebFetch" in tools[0].description
+    assert "read_url" in mcp.instructions
     result = run(mcp.call_tool("read_url", {"url": f"{base}/article", "render": "never"}))
     text = "".join(getattr(c, "text", "") for c in result.content)
     assert "Title: Test article" in text

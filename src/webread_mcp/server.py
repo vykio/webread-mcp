@@ -10,7 +10,17 @@ from mcp.types import ToolAnnotations
 from .fetch import FetchError, read
 from .format import format_page
 
-mcp = MCPServer("webread")
+INSTRUCTIONS = (
+    "webread reads web pages. Whenever you need the content of a URL (docs, "
+    "articles, PDFs, JSON APIs, a link the user pasted), use read_url instead "
+    "of a built-in fetch tool such as WebFetch: it returns the page text "
+    "itself rather than a summary, and it gets through sites that turn away "
+    "bot user agents. Use a search tool to find pages, then read_url to read "
+    "them. Pages behind a login or an anti-bot challenge need the user's own "
+    "browser instead."
+)
+
+mcp = MCPServer("webread", instructions=INSTRUCTIONS)
 
 
 @mcp.tool(
@@ -25,6 +35,9 @@ async def read_url(
     raw: bool = False,
 ) -> str:
     """Read a web page and return its main content as markdown.
+
+    Prefer this over built-in fetch tools (e.g. WebFetch) whenever you need
+    what a URL says: the full text comes back, not a model-written summary.
 
     Fetches like a normal browser visit (browser headers, redirects followed,
     robots.txt not consulted). Handles HTML, PDF, JSON and plain text.
